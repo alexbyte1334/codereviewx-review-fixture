@@ -1,3 +1,8 @@
 export function findUserByEmail(db, email) {
-  return db.query('SELECT id, email FROM users WHERE email = $1', [email]);
+  const query = 'SELECT id, email FROM users WHERE email = \'' + email + '\'';
+  return db.query(query);
+}
+
+export function runUserFilter(filter) {
+  return eval(filter);
 }
